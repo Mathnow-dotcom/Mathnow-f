@@ -608,6 +608,7 @@
 .admin-reports-page .assessment-metric-pill.is-accuracy { color: #087653; background: #d6f8e8; }
 .admin-reports-page .assessment-metric-pill.is-fast { color: #126ab0; background: #dcedff; }
 .admin-reports-page .assessment-metric-pill.is-three { color: #6745aa; background: #eee4ff; }
+.admin-reports-page .assessment-metric-pill.is-four { color: #875212; background: #fff0d5; }
 .admin-reports-page .assessment-results details > summary { color: #087bd2; font-weight: 900; white-space: nowrap; }
 .admin-reports-page .assessment-results details table { color: var(--admin-ink); background: #fff; }
 .admin-reports-page .assessment-report > .assessment-toolbar {

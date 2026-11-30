@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { FaArrowLeft, FaClipboardList, FaSignOutAlt } from 'react-icons/fa';
+import { FaArrowDown, FaArrowLeft, FaArrowUp, FaClipboardList, FaSignOutAlt } from 'react-icons/fa';
 import { assessmentReportDetail } from '../api/mathApi.js';
 import AdminBrand from './admin/AdminBrand.jsx';
 import '../styles/Assessment.css';
@@ -19,8 +19,12 @@ export default function AssessmentReportDetail() {
   const [row, setRow] = useState(null);
   const [error, setError] = useState('');
   const [reload, setReload] = useState(0);
+  const [fastestFirst, setFastestFirst] = useState(true);
   const returnTo = /^\/admin\/tests(?:\?|$)/.test(location.state?.returnTo || '') ? location.state.returnTo : '/admin/tests';
-  useEffect(() => { window.scrollTo(0, 0); }, [attemptId]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    setFastestFirst(true);
+  }, [attemptId]);
   useEffect(() => {
     if (!pin) return;
     let cancelled = false;
@@ -33,6 +37,16 @@ export default function AssessmentReportDetail() {
   const status = row?.status === 'Ended unfinished' ? 'Incomplete' : row?.status || 'Completed';
   const answers = row?.answers || [];
   const items = row?.items || answers.map(answer => answer.problem);
+  const sortedItems = items.map((problem, index) => ({ problem, index, answer: answers[index] }))
+    .sort((first, second) => {
+      const firstTime = first.answer?.timeMs;
+      const secondTime = second.answer?.timeMs;
+      const firstTimed = Number.isFinite(firstTime) && firstTime >= 0;
+      const secondTimed = Number.isFinite(secondTime) && secondTime >= 0;
+      if (firstTimed !== secondTimed) return firstTimed ? -1 : 1;
+      if (!firstTimed) return first.index - second.index;
+      return (fastestFirst ? firstTime - secondTime : secondTime - firstTime) || first.index - second.index;
+    });
   return <main className="assessment-page admin-classroom-page admin-reports-page admin-test-detail-page">
     <div className="admin-page-utility"><AdminBrand />
       <button type="button" onClick={() => { localStorage.removeItem('math-admin-pin'); navigate('/name', { replace: true }); }}><FaSignOutAlt aria-hidden="true" /> Logout</button>
@@ -63,12 +77,21 @@ export default function AssessmentReportDetail() {
       <section className="assessment-report assessment-detail-items">
         <div className="assessment-items-heading"><h2>Question breakdown <span>{row.count} items</span></h2>
        </div>
-        <div className="assessment-results"><table><thead><tr><th>#</th><th>Problem</th><th>Answer</th><th>Result</th><th>Time</th><th>Answered at</th></tr></thead>
-          <tbody>{items.map((problem, index) => { const answer = answers[index]; return <tr key={index}>
+        <div className="assessment-results"><table><thead><tr><th>#</th><th>Problem</th><th>Answer</th><th>Result</th>
+          <th aria-sort={fastestFirst ? 'ascending' : 'descending'}>
+            <span className="assessment-time-heading">Time
+              <button type="button" className="assessment-time-sort"
+                aria-label={fastestFirst ? 'Sort by time, slowest first' : 'Sort by time, fastest first'}
+                onClick={() => setFastestFirst(value => !value)}>
+                {fastestFirst ? <FaArrowUp aria-hidden="true" /> : <FaArrowDown aria-hidden="true" />}
+              </button>
+            </span>
+          </th><th>Answered at</th></tr></thead>
+          <tbody>{sortedItems.map(({ problem, index, answer }) => <tr key={index}>
             <td>{index + 1}</td><td>{problem}</td><td>{answer?.answer ?? '—'}</td>
             <td><span className={`assessment-result-badge ${!answer ? 'is-neutral' : answer.correct ? 'is-pass' : 'is-fail'}`}>{!answer ? 'Not answered' : answer.correct ? 'Correct' : 'Incorrect'}</span></td>
             <td>{answer ? duration(answer.timeMs) : '—'}</td><td>{answer?.answeredAt ? date(answer.answeredAt) : 'Not recorded'}</td>
-          </tr>; })}</tbody></table></div>
+          </tr>)}</tbody></table></div>
       </section>
     </>}
   </main>;

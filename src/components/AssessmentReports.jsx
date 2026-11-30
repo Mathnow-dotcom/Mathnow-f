@@ -200,6 +200,7 @@ export default function AssessmentReports() {
           <th>#</th><th>Student</th><th>Test</th><th>Batch / attempt</th><th>Result</th><th>Status</th><th>Answered</th><th>Started</th><th>Completed / ended</th><th>Accuracy</th><th>Total time</th>
           <th title="Average time per answered item">Avg time</th><th title="Percentage of all test items answered correctly in less than 2 seconds">Correct<br />(2 s)</th>
           <th title="Percentage of all test items answered correctly in less than 3 seconds">Correct<br />(3 s)</th>
+          <th title="Percentage of all test items answered correctly in less than 4 seconds">Correct<br />(4 s)</th>
         </tr></thead><tbody>{rows.map((row, rowIndex) => <tr key={row.id} className="assessment-clickable-row" tabIndex={0}
           aria-label={`View test ${row.type} details for ${row.student}`}
           onClick={() => navigate(`/admin/tests/${encodeURIComponent(row.id)}`, { state: { returnTo: `/admin/tests${searchParams.size ? `?${searchParams}` : ''}` } })}
@@ -214,6 +215,7 @@ export default function AssessmentReports() {
           <td>{Number.isFinite(row.averageTimeMs) ? `${(row.averageTimeMs / 1000).toFixed(2)} s` : '—'}</td>
           <td><span className="assessment-metric-pill is-fast">{Number.isFinite(row.correctUnderTwoSecondsPercent) ? `${row.correctUnderTwoSecondsPercent.toFixed(1)}%` : '—'}</span></td>
           <td><span className="assessment-metric-pill is-three">{Number.isFinite(row.correctUnderThreeSecondsPercent) ? `${row.correctUnderThreeSecondsPercent.toFixed(1)}%` : '—'}</span></td>
+          <td><span className="assessment-metric-pill is-four">{Number.isFinite(row.correctUnderFourSecondsPercent) ? `${row.correctUnderFourSecondsPercent.toFixed(1)}%` : '—'}</span></td>
 
         </tr>)}</tbody></table>}
       </div>}
