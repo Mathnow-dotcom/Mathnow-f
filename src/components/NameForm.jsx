@@ -15,6 +15,7 @@ import {
 import { useMathGamePick } from '../store/mathGameBridgeStore.js';
 import AdminBrand from './admin/AdminBrand.jsx';
 import '../styles/NameForm.css';
+import '../styles/ClassroomTransitions.css';
 
 const formInputClass =
   "!w-full !max-w-[320px] sm:!max-w-[340px] mx-auto mb-2 sm:mb-3 h-10 sm:h-12 " +
@@ -378,6 +379,7 @@ const NameForm = () => {
     <div
       className="student-login-page min-h-screen w-full flex items-center justify-center px-4"
     >
+      <AdminBrand className="classroom-screen-brand" />
       <button
         type="button"
         onClick={handleOpenAdminPinModal}
@@ -393,8 +395,6 @@ const NameForm = () => {
       </button>
 
       <main className="student-login-shell">
-        <AdminBrand className="student-login-brand" />
-
         <div className={`student-login-panel ${panelClass}`}>
 
         <form onSubmit={onSubmit} className="student-login-form w-full flex flex-col items-center" autoComplete="off">

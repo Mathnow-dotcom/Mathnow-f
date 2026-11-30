@@ -2,7 +2,7 @@
   position: relative;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: max(env(safe-area-inset-top), 0.65rem) max(env(safe-area-inset-right), 0.75rem)
+  padding: calc(max(env(safe-area-inset-top), 1.4rem) + 4rem) max(env(safe-area-inset-right), 0.75rem)
     max(env(safe-area-inset-bottom), 0.65rem) max(env(safe-area-inset-left), 0.75rem) !important;
   overflow-x: hidden;
   overflow-y: auto;
@@ -43,32 +43,6 @@
   justify-content: center;
   gap: clamp(0.45rem, 1.2vh, 0.7rem);
   margin: auto;
-}
-
-.student-login-brand.admin-brand {
-  flex-direction: column;
-  gap: 0.05rem;
-  filter: drop-shadow(0 4px 7px rgba(24, 63, 102, 0.2));
-}
-
-.student-login-brand .admin-brand__mark {
-  width: clamp(3.5rem, 8vh, 4.4rem);
-  height: clamp(3.5rem, 8vh, 4.4rem);
-}
-
-.student-login-brand .admin-brand__word {
-  color: #173f70;
-  font-size: clamp(2rem, 5vh, 2.75rem);
-  line-height: 0.92;
-  text-shadow: 0 2px 5px rgba(255, 255, 255, 0.72);
-}
-
-.student-login-brand .admin-brand__math {
-  color: #173f70;
-}
-
-.student-login-brand .admin-brand__word strong {
-  color: #2e8ff0;
 }
 
 .student-login-panel {
@@ -322,7 +296,6 @@
   .student-login-shell {
     width: min(94vw, 21rem);
     margin: 0 auto;
-    padding-top: 2.8rem;
   }
 
   .student-login-admin {
@@ -334,20 +307,6 @@
 @media (orientation: landscape) and (max-height: 650px) {
   .student-login-shell {
     gap: 0.25rem;
-  }
-
-  .student-login-brand.admin-brand {
-    flex-direction: row;
-    gap: 0.35rem;
-  }
-
-  .student-login-brand .admin-brand__mark {
-    width: 2.6rem;
-    height: 2.6rem;
-  }
-
-  .student-login-brand .admin-brand__word {
-    font-size: 2rem;
   }
 
   .student-login-panel {
