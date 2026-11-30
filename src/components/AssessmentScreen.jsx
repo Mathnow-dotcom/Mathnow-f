@@ -9,6 +9,8 @@ import '../styles/Assessment.css';
 import '../styles/ClassroomTransitions.css';
 import '../styles/ActiveRun.css';
 
+const READINESS_CODE = '123';
+
 export default function AssessmentScreen({ flow = 'learning', type, part = null }) {
   const ctx = useContext(MathGameContext);
   const navigate = useNavigate();
@@ -23,6 +25,7 @@ export default function AssessmentScreen({ flow = 'learning', type, part = null 
   const [savingNext, setSavingNext] = useState(false);
   const [error, setError] = useState('');
   const [answer, setAnswer] = useState('');
+  const [readinessCode, setReadinessCode] = useState(null);
   const [loaded, setLoaded] = useState(false);
   const session = useRef(crypto.randomUUID());
   const current = useRef(null);
@@ -108,8 +111,13 @@ export default function AssessmentScreen({ flow = 'learning', type, part = null 
     }
   }, [pathname, running]);
 
-  const begin = async () => {
-    if (locked.current) return;
+  const begin = async (event) => {
+    event.preventDefault();
+    if (!loaded || locked.current) return;
+    if (readinessCode !== READINESS_CODE) {
+      setError(`Enter ${READINESS_CODE} to start the test.`);
+      return;
+    }
     locked.current = true; setBusy(true); setError('');
     const key = beginKey.current;
     ended.current = false;
@@ -119,7 +127,9 @@ export default function AssessmentScreen({ flow = 'learning', type, part = null 
         await assessmentUpdate(pin, a.id, {session:session.current, position:a.position, action:'end'});
         return;
       }
-      apply(a); if (!a.abandoned) setRunning(true);
+      apply(a);
+      setReadinessCode(null);
+      if (!a.abandoned) setRunning(true);
     } catch (e) { setError(e.message); }
     finally { locked.current = false; setBusy(false); }
   };
@@ -178,11 +188,32 @@ export default function AssessmentScreen({ flow = 'learning', type, part = null 
           <h1 role="status">Test complete</h1><p>{legacy ? 'Returning to tests…' : 'Returning to your subjects…'}</p>
         </> : !running ? <>
           <h1>{{ A: 'Addition', B: 'Subtraction', C: 'Multiplication', D: 'Division' }[testType]}{displayPart ? ` — Part ${displayPart}` : ''}</h1>
-          <p>{legacy && testType === 'C' && part ? 'This is a timed test.' : 'This is a timed test.'}</p>
-          <div className="assessment-card-actions">
-          <button disabled={busy || !loaded} onClick={begin}>{busy ? 'Loading…' : 'Start'}</button>
-          <button className="assessment-secondary" disabled={busy} onClick={() => navigate(returnPath)}>Back</button>
-          </div>
+          {readinessCode === null ? <>
+            <p><strong>This is a timed test.</strong><br />Enter {READINESS_CODE} on the next screen to start the test.</p>
+            <div className="assessment-card-actions">
+              <button type="button" disabled={busy || !loaded} onClick={() => {
+                setError('');
+                setReadinessCode('');
+              }}>I'm Ready</button>
+              <button type="button" className="assessment-secondary" disabled={busy} onClick={() => navigate(returnPath)}>Back</button>
+            </div>
+          </> : <form onSubmit={begin}>
+            <label htmlFor="assessment-readiness-code">Enter {READINESS_CODE} to start the test.</label>
+            <input id="assessment-readiness-code" className="assessment-readiness-input" autoFocus
+              inputMode="numeric" autoComplete="off" maxLength={READINESS_CODE.length}
+              value={readinessCode} disabled={busy} aria-invalid={Boolean(error)}
+              onChange={event => {
+                setReadinessCode(event.target.value.replace(/[^0-9]/g, ''));
+                setError('');
+              }} />
+            <div className="assessment-card-actions">
+              <button type="submit" disabled={busy || readinessCode.length !== READINESS_CODE.length}>{busy ? 'Loading…' : 'Start test'}</button>
+              <button type="button" className="assessment-secondary" disabled={busy} onClick={() => {
+                setError('');
+                setReadinessCode(null);
+              }}>Back</button>
+            </div>
+          </form>}
         </> : <>
           {/* <p>Question {attempt.position + 1} of {attempt.count}</p> */}
           <h1 className="assessment-problem">{attempt.problem}</h1>

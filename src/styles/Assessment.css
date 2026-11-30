@@ -177,6 +177,7 @@
 }
 .assessment-progress-badge strong { font-variant-numeric:tabular-nums; }
 .assessment-start-card p { line-height:1.6; margin:0 0 18px; text-wrap:pretty; }
+.assessment-start-card .assessment-readiness-input { display:block; max-width:12rem; margin:12px auto 0; }
 .assessment-card-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
 .assessment-card-actions > button { flex:1 1 140px; min-height:48px; border-radius:14px; }
 .assessment-card-actions > .assessment-secondary { margin:0; }
