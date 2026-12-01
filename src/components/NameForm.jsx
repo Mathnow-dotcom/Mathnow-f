@@ -13,7 +13,6 @@ import {
   FaUserShield,
 } from 'react-icons/fa';
 import { useMathGamePick } from '../store/mathGameBridgeStore.js';
-import AdminBrand from './admin/AdminBrand.jsx';
 import '../styles/NameForm.css';
 import '../styles/ClassroomTransitions.css';
 
@@ -79,7 +78,6 @@ const AdminPinModal = ({
                  backdropFilter: 'blur(4px)',
              }}
         >
-            <AdminBrand className="admin-brand--floating" />
             <div
                 className={`${panelClass} admin-login-card animate-pop-in`}
             >
@@ -350,7 +348,6 @@ const NameForm = () => {
           backgroundRepeat: 'no-repeat',
         }}
       >
-        <AdminBrand className="admin-brand--floating" />
         <div className="rounded-3xl border border-sky-200/70 bg-white/90 px-7 py-5 text-center text-[#18345b] shadow-2xl backdrop-blur-md">
           <p className="m-0 text-xl sm:text-2xl font-extrabold tracking-wide">
             Loading Admin Dashboard
@@ -379,7 +376,6 @@ const NameForm = () => {
     <div
       className="student-login-page min-h-screen w-full flex items-center justify-center px-4"
     >
-      <AdminBrand className="classroom-screen-brand" />
       <button
         type="button"
         onClick={handleOpenAdminPinModal}

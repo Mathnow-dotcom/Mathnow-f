@@ -1,4 +1,3 @@
-import AdminBrand from './admin/AdminBrand.jsx';
 import '../styles/ClassroomTransitions.css';
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -153,7 +152,6 @@ const GameModeExitScreen = () => {
     <div
       className="classroom-selection-page classroom-game-summary fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden"
     >
-      <AdminBrand className="classroom-screen-brand" />
       {isBonusMode ? (
         <>
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_20%,rgba(126,211,255,0.24),transparent_30%),radial-gradient(circle_at_82%_22%,rgba(67,120,255,0.18),transparent_26%),radial-gradient(circle_at_50%_82%,rgba(34,211,238,0.14),transparent_30%)]" />

@@ -1,4 +1,3 @@
-import AdminBrand from './admin/AdminBrand.jsx';
 import '../styles/ClassroomTransitions.css';
 import React, { useEffect, useMemo } from 'react';
 import Confetti from 'react-confetti';
@@ -113,7 +112,6 @@ const PretestResultScreen = () => {
     <div
       className="classroom-selection-page classroom-outcome-page min-h-screen full-height-safe relative w-full overflow-auto px-3 py-4 sm:px-5 sm:py-5"
     >
-      <AdminBrand className="classroom-screen-brand" />
       {passed && (
         <Confetti
           width={window.innerWidth}

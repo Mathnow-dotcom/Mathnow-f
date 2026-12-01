@@ -1,5 +1,4 @@
 // src/components/ThemePicker.jsx
-import AdminBrand from './admin/AdminBrand.jsx';
 import '../styles/ClassroomTransitions.css';
 import React, { useState, useMemo } from 'react';
 import { FaArrowLeft, FaArrowRight } from 'react-icons/fa';
@@ -97,7 +96,6 @@ const ThemePicker = () => {
           : 'justify-center overflow-hidden'
       }`}
     >
-      <AdminBrand className="classroom-screen-brand" />
       <div className="classroom-selection-back">
       <button
         className="theme-arrow theme-back fixed z-50"

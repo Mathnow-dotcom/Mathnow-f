@@ -1,12 +1,10 @@
 import React from 'react';
-import AdminBrand from './admin/AdminBrand.jsx';
 import '../styles/ClassroomTransitions.css';
 import '../styles/ActiveRun.css';
 
 // Shared entry/exit visual only: no artificial delay or changes to quiz timing.
 export default function CorrectionTransition({ error, onRetry, busy = false, foreground = false }) {
   return <div className={`classroom-active-page classroom-activity-loading fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 overflow-auto p-6${foreground ? ' activity-loading-foreground' : ''}`}>
-    <AdminBrand className="classroom-screen-brand" />
     <div role="status" aria-label="Preparing your next activity" className="activity-loading-card">
       <div className="activity-loading-spinner" aria-hidden="true">
         <div className="activity-loading-ring" />

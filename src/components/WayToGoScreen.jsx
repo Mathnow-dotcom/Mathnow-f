@@ -1,4 +1,3 @@
-import AdminBrand from './admin/AdminBrand.jsx';
 import '../styles/ClassroomTransitions.css';
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -172,7 +171,6 @@ const WayToGoScreen = () => {
         <div
             className="classroom-selection-page classroom-outcome-page min-h-screen full-height-safe relative w-full overflow-auto px-3 py-4 sm:px-5 sm:py-5"
         >
-            <AdminBrand className="classroom-screen-brand" />
             <Confetti
                 width={window.innerWidth}
                 height={window.innerHeight}

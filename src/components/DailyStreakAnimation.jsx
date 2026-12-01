@@ -2,7 +2,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useMathGamePick } from '../store/mathGameBridgeStore.js';
-import AdminBrand from './admin/AdminBrand.jsx';
 import '../styles/ClassroomTransitions.css';
 
 const TOTAL_DURATION_VISIBLE_MS = 2000; 
@@ -40,7 +39,6 @@ export default function DailyStreakAnimation({ streakCount }) {
                 animate={{ opacity: 1, transition: { duration: ANIMATION_TIMINGS.fadeIn / 1000 } }}
                 exit={{ opacity: 0, transition: { duration: ANIMATION_TIMINGS.fadeOut / 1000 } }}
             >
-                <AdminBrand className="classroom-screen-brand" />
                 <motion.div
                     className="daily-streak-card relative z-[1002] flex flex-col items-center justify-center"
                     // Card pop-in/pop-out animation

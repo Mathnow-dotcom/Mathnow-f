@@ -1,4 +1,3 @@
-import AdminBrand from './admin/AdminBrand.jsx';
 import '../styles/ClassroomTransitions.css';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Confetti from 'react-confetti';
@@ -259,7 +258,6 @@ const ResultsScreen = () => {
     <div
       className="classroom-selection-page classroom-outcome-page min-h-screen full-height-safe w-full relative overflow-hidden px-3 py-3 sm:px-5 sm:py-4 md:px-7"
     >
-      <AdminBrand className="classroom-screen-brand" />
       <Confetti
         width={window.innerWidth}
         height={window.innerHeight}

@@ -1,4 +1,3 @@
-import AdminBrand from './admin/AdminBrand.jsx';
 import '../styles/ClassroomTransitions.css';
 import React, { useEffect, useState } from 'react';
 
@@ -22,7 +21,6 @@ const GetReadyScreen = () => {
       role="dialog"
       aria-live="polite"
     >
-      <AdminBrand className="classroom-screen-brand" />
       <style>
         {`
           @keyframes mascot-float {

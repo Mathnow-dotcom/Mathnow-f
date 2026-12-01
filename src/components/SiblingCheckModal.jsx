@@ -1,7 +1,6 @@
 import React from 'react';
 import { FaRightFromBracket } from 'react-icons/fa6';
 import { useMathGamePick } from '../store/mathGameBridgeStore.js';
-import AdminBrand from './admin/AdminBrand.jsx';
 import '../styles/ClassroomTransitions.css';
 
 const SiblingCheckModal = () => {
@@ -28,7 +27,6 @@ const SiblingCheckModal = () => {
 
     return (
         <div className="classroom-transition-page sibling-confirmation-page fixed inset-0 z-[100] animate-fade-in">
-            <AdminBrand className="classroom-screen-brand" />
             <div className="sibling-confirmation-card animate-pop-in" role="dialog" aria-modal="true" aria-labelledby="sibling-confirmation-title">
                 <span className="sibling-confirmation-icon" aria-hidden="true">
                     <FaRightFromBracket />

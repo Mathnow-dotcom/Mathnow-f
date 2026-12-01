@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { FaArrowDown, FaArrowLeft, FaArrowUp, FaClipboardList, FaSignOutAlt } from 'react-icons/fa';
 import { assessmentReportDetail } from '../api/mathApi.js';
-import AdminBrand from './admin/AdminBrand.jsx';
 import '../styles/Assessment.css';
 import '../styles/AssessmentReports.css';
 
@@ -48,7 +47,7 @@ export default function AssessmentReportDetail() {
       return (fastestFirst ? firstTime - secondTime : secondTime - firstTime) || first.index - second.index;
     });
   return <main className="assessment-page admin-classroom-page admin-reports-page admin-test-detail-page">
-    <div className="admin-page-utility"><AdminBrand />
+    <div className="admin-page-utility">
       <button type="button" onClick={() => { localStorage.removeItem('math-admin-pin'); navigate('/name', { replace: true }); }}><FaSignOutAlt aria-hidden="true" /> Logout</button>
     </div>
     <header className="admin-reports-header">

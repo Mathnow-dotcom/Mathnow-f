@@ -1,4 +1,3 @@
-import AdminBrand from './admin/AdminBrand.jsx';
 import '../styles/ClassroomTransitions.css';
 // src/components/SettingsModal.jsx
 import React, { useState } from 'react';
@@ -21,7 +20,6 @@ const SettingsModal = () => {
 
     return (
         <div className="classroom-selection-page classroom-modal-screen fixed inset-0 z-50 p-4 animate-fade-in">
-            <AdminBrand className="classroom-screen-brand" />
             <div className="classroom-modal-content relative flex items-center justify-center">
             <div className={`relative w-full max-w-[420px] ${isClosingSettings ? 'animate-pop-out' : 'animate-pop-in'}`}>
                 <div className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full bg-blue-400/30 blur-3xl" />

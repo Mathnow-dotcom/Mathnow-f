@@ -4,7 +4,6 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { MathGameContext } from '../App.jsx';
 import { assessmentStart, assessmentUpdate, programProgress } from '../api/mathApi.js';
 import SessionTimer from './ui/SessionTimer.jsx';
-import AdminBrand from './admin/AdminBrand.jsx';
 import '../styles/Assessment.css';
 import '../styles/ClassroomTransitions.css';
 import '../styles/ActiveRun.css';
@@ -177,7 +176,6 @@ export default function AssessmentScreen({ flow = 'learning', type, part = null 
   const displayPart = legacy ? part : testType === 'A' ? (attempt ? attempt.part : additionPart) : null;
   return (
     <main className={`assessment-page${showClassroomIntro ? ' assessment-page--classroom-intro' : ''}${running ? ' classroom-active-page' : ''}`}>
-      {(showClassroomIntro || running) && <AdminBrand className="classroom-screen-brand" />}
       <header className="assessment-toolbar assessment-student-toolbar">
         {running && !complete
           ? <button type="button" className="assessment-quit-button" disabled={busy} onClick={quitTest}>Quit test</button>

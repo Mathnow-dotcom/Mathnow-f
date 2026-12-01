@@ -11,7 +11,6 @@ import {
 import { useMathGamePick } from '../store/mathGameBridgeStore.js';
 import { programProgress } from '../api/mathApi.js';
 import FloatingBackButton from './ui/FloatingBackButton.jsx';
-import AdminBrand from './admin/AdminBrand.jsx';
 import '../styles/ClassroomTransitions.css';
 
 const OPERATION_UI = {
@@ -159,7 +158,6 @@ const OperationPicker = () => {
 
   return (
     <div className="classroom-selection-page relative min-h-screen w-full px-4">
-      <AdminBrand className="classroom-screen-brand" />
       <div className="classroom-selection-back">
         <FloatingBackButton onClick={() => navigate('/mode')} ariaLabel="Back to mode selection" />
       </div>

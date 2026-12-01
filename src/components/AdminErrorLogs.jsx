@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import AdminBrand from './admin/AdminBrand.jsx';
 import { errorLogs, resolveErrorLog } from '../api/mathApi.js';
 import '../styles/AdminErrorLogs.css';
 const date = value => value ? new Date(value).toLocaleString() : '—';
@@ -31,7 +30,7 @@ export default function AdminErrorLogs() {
     finally { setSaving(''); }
   }
   return <main className="admin-classroom-page error-logs-page">
-    <div className="admin-page-utility"><AdminBrand/><button onClick={()=>{localStorage.removeItem('math-admin-pin');navigate('/name',{replace:true});}}>Logout</button></div>
+    <div className="admin-page-utility"><button onClick={()=>{localStorage.removeItem('math-admin-pin');navigate('/name',{replace:true});}}>Logout</button></div>
     <div className="error-logs-shell">
       <header className="error-logs-heading"><div><h1>Error Logs</h1><p>Investigate app errors and track their resolution.</p></div><Link to="/admin-dashboard">← Student Stats</Link></header>
       <form className="error-logs-filters" onSubmit={e=>{e.preventDefault();setPage(0);setQuery({...filters});}}>

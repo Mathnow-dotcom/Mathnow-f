@@ -17,7 +17,6 @@ import {
 } from 'react-icons/fa';
 import '../styles/Assessment.css';
 import '../styles/AssessmentReports.css';
-import AdminBrand from './admin/AdminBrand.jsx';
 
 const subjectNames = { add: 'Addition', sub: 'Subtraction', mul: 'Multiplication', div: 'Division', frac: 'Fractions to Decimals', completed: 'Completed' };
 
@@ -133,7 +132,6 @@ export default function AssessmentReports() {
   };
   return <main className="assessment-page admin-classroom-page admin-reports-page">
     <div className="admin-page-utility">
-      <AdminBrand />
         <button type="button" className="admin-reports-nav__logout" onClick={logout}>
           <FaSignOutAlt aria-hidden="true" /> Logout
         </button>

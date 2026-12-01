@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
-import AdminBrand from './admin/AdminBrand.jsx';
 import { useMathGamePick } from '../store/mathGameBridgeStore.js';
 import '../styles/ClassroomTransitions.css';
 import '../styles/WordProblems.css';
@@ -12,7 +11,7 @@ export default function WordProblemBelt() {
  if(selectedOperation!=='add'||!selectedTable)return <Navigate to="/levels" replace/>;
  const level=tableProgress[`L${selectedTable}`];
  const unlocked=level?.black?.completedDegrees?.some(d=>Number(d)===7);
- return <main className="classroom-transition-page word-belt-page"><AdminBrand className="classroom-screen-brand"/>
+ return <main className="classroom-transition-page word-belt-page">
   <section className="word-problem-card"><span className="word-problem-eyebrow">Addition · Level {selectedTable}</span><h1>Word Problems</h1>
    <p>Read one statement at a time. Tap Next, then type your answer.</p>
    

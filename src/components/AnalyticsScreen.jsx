@@ -23,7 +23,6 @@ import {
   userGetProgress,
 } from "../api/mathApi.js";
 import { MODULE_META, getOperationMaxLevel, normalizeOperation } from "../config/modulesConfig.js";
-import AdminBrand from "./admin/AdminBrand.jsx";
 import AdminStudentProfile from "./admin/AdminStudentProfile.jsx";
 
 const OPS = [
@@ -959,7 +958,6 @@ export default function AnalyticsScreen() {
         className="pointer-events-none absolute inset-0 bg-[url('/Mathnow_theme.png')] bg-cover bg-center opacity-0"
       />
       <div className="admin-page-utility">
-        <AdminBrand />
             <button type="button" className="admin-analytics-nav__logout" onClick={handleLogout}>
               <FaSignOutAlt aria-hidden="true" />
               <span>Logout</span>

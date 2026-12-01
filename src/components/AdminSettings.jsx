@@ -27,7 +27,6 @@ import {
   updateAdminPin,
   updateModuleAppConfig,
 } from '../api/mathApi.js';
-import AdminBrand from './admin/AdminBrand.jsx';
 
 const DEFAULT_NUMBERS = {
   blackDegree1: 60,
@@ -985,7 +984,6 @@ const AdminSettings = () => {
       )}
 
       <div className="admin-page-utility">
-        <AdminBrand />
           <button
             type="button"
             onClick={handleLogout}

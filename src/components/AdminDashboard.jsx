@@ -17,7 +17,6 @@ import {
 import { adminCreateUser, getAdminStats, userGetProgress } from '../api/mathApi.js';
 import '../styles/AdminDashboard.css';
 import { currentProgramProgress } from '../utils/currentProgress.js';
-import AdminBrand from './admin/AdminBrand.jsx';
 
 const MS_PER_SEC = 1000;
 const PROGRESS_PLACEHOLDER = 'Loading...';
@@ -512,7 +511,6 @@ const AdminDashboard = () => {
           backgroundRepeat: 'no-repeat',
         }}
       >
-        <AdminBrand className="admin-brand--floating" />
         <div className="rounded-3xl border border-sky-200/70 bg-white/90 px-7 py-5 text-center text-[#18345b] shadow-2xl backdrop-blur-md">
           <p className="m-0 text-xl sm:text-2xl font-extrabold tracking-wide">
             Loading Admin Dashboard
@@ -528,7 +526,6 @@ const AdminDashboard = () => {
   if (error) {
     return (
       <div className="admin-dashboard admin-classroom-page admin-dashboard__state" style={dashboardStyle}>
-        <AdminBrand className="admin-brand--floating" />
         <h1 className="admin-dashboard__title">Admin Dashboard</h1>
         <p className="admin-dashboard__state-error">{error}</p>
         <button
@@ -545,7 +542,6 @@ const AdminDashboard = () => {
   return (
     <div className="admin-dashboard admin-classroom-page" style={dashboardStyle}>
         <div className="admin-dashboard__utility-bar admin-page-utility">
-          <AdminBrand />
           <button
             onClick={handleLogout}
             type="button"

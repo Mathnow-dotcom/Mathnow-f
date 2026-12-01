@@ -8,22 +8,9 @@
 
 .classroom-active-page.keypad-overlay { position: fixed; }
 
-.classroom-active-page .classroom-screen-brand.admin-brand {
-  position: fixed;
-  pointer-events: none;
-}
-
 .classroom-active-page.assessment-page { padding-top: max(env(safe-area-inset-top), 1.5rem); }
 
 @media (max-width: 767px) {
-  .classroom-active-page .classroom-screen-brand.admin-brand {
-    top: max(env(safe-area-inset-top), 0.5rem);
-    left: max(env(safe-area-inset-left), 0.65rem);
-    gap: 0.35rem;
-  }
-  .classroom-active-page .classroom-screen-brand .admin-brand__mark { width: 1.9rem; height: 1.9rem; }
-  .classroom-active-page .classroom-screen-brand .admin-brand__word { font-size: 1.2rem; }
-
   .layout-has-stats:has(.classroom-active-page) > .fixed {
     top: max(calc(env(safe-area-inset-top) + 3rem), 3rem) !important;
   }

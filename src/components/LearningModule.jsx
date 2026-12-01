@@ -1,4 +1,3 @@
-import AdminBrand from './admin/AdminBrand.jsx';
 import '../styles/ClassroomTransitions.css';
 import '../styles/ActiveRun.css';
 import '../styles/LearningKeypad.css';
@@ -894,7 +893,6 @@ useEffect(() => {
 
   return (
     <div className="classroom-active-page keypad-overlay fixed inset-0 flex items-center justify-center z-50 p-2 sm:p-4">
-      <AdminBrand className="classroom-screen-brand" />
       {/* Modal/Popup Container */}
       <div
         className={`learning-keypad-card bg-gradient-to-br from-blue-100 via-indigo-50 to-purple-100 rounded-2xl sm:rounded-3xl shadow-2xl border border-blue-200/30 popup-zoom-in ${

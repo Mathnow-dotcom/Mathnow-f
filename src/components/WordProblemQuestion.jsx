@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import AdminBrand from './admin/AdminBrand.jsx';
 import '../styles/ActiveRun.css';
 import '../styles/WordProblems.css';
 export default function WordProblemQuestion({question,index,progress,paused,disabled,onAnswer,remainingMs,onTimeout}) {
@@ -11,7 +10,7 @@ export default function WordProblemQuestion({question,index,progress,paused,disa
  const backButton = step > 0 && (
   <button type="button" className="word-secondary" disabled={locked} onClick={() => setStep(step - 1)}>← Back</button>
  );
- return <main className="classroom-active-page word-belt-page"><AdminBrand className="classroom-screen-brand"/>
+ return <main className="classroom-active-page word-belt-page">
   <section className="word-problem-card" aria-label="Word problem">
    
    <progress max="100" value={progress} aria-label="Quiz progress"/>

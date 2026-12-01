@@ -1,4 +1,3 @@
-import AdminBrand from './admin/AdminBrand.jsx';
 import '../styles/ClassroomTransitions.css';
 import React, { cloneElement, useContext, useEffect, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
@@ -37,7 +36,6 @@ export default function ProgramLearningGate({ children }) {
   }, [ctx.childPin, ctx.selectedOperation, ctx.isLoggedIn, managed]);
   if (!managed) return children;
   if (error || !state) return <div className="classroom-selection-page classroom-loading-screen min-h-screen flex items-center justify-center px-4">
-    <AdminBrand className="classroom-screen-brand" />
     <p className="classroom-selection-status" role={error ? 'alert' : 'status'}>{error || 'Loading…'}</p>
   </div>;
   if (state.subject === ctx.selectedOperation && state.status !== 'LEARNING')

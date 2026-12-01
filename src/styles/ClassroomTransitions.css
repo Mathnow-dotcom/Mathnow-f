@@ -18,22 +18,6 @@
   background: linear-gradient(180deg, rgba(255, 252, 243, 0.04), rgba(255, 241, 211, 0.1));
 }
 
-.classroom-screen-brand.admin-brand {
-  position: absolute;
-  top: max(env(safe-area-inset-top), clamp(0.8rem, 2.4vw, 1.4rem));
-  left: max(env(safe-area-inset-left), clamp(0.8rem, 2.4vw, 1.5rem));
-  z-index: 5;
-}
-
-.classroom-screen-brand .admin-brand__mark {
-  width: clamp(2.5rem, 5vw, 3.6rem);
-  height: clamp(2.5rem, 5vw, 3.6rem);
-}
-
-.classroom-screen-brand .admin-brand__word {
-  font-size: clamp(1.35rem, 3vw, 2.1rem);
-}
-
 
 /* Name confirmation */
 .sibling-confirmation-page {
@@ -168,7 +152,6 @@
 }
 
 @media (max-width: 480px) {
-  .classroom-screen-brand.admin-brand { top: 0.65rem; left: 0.65rem; }
   .sibling-confirmation-card { border-radius: 1.35rem; }
   .sibling-confirmation-actions { gap: 0.65rem; }
 }
@@ -199,10 +182,6 @@
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(19, 63, 112, 0.05));
 }
 
-.classroom-selection-page .classroom-screen-brand.admin-brand {
-  position: fixed;
-}
-
 .classroom-selection-back button {
   top: max(calc(env(safe-area-inset-top) + 4.2rem), 4.8rem) !important;
   left: max(env(safe-area-inset-left), clamp(0.8rem, 2.4vw, 1.5rem)) !important;
@@ -222,7 +201,6 @@
   box-shadow: 0 8px 20px rgba(30, 68, 104, 0.14);
 }
 
-/* Game introductions and score summaries share the navigation branding. */
 .classroom-game-intro {
   position: fixed;
   padding-top: max(calc(env(safe-area-inset-top) + 5rem), 6rem);
@@ -247,16 +225,12 @@
 }
 
 @media (max-width: 640px) {
-  /* Keep the logo above the existing student identity and settings row. */
   .classroom-outcome-page { padding-top: 9.5rem; }
   .classroom-outcome-page > .classroom-outcome-content {
     min-height: calc(100dvh - 11rem);
   }
   .classroom-outcome-page > .classroom-result-frame {
     height: calc(100dvh - 11rem);
-  }
-  .classroom-outcome-page .classroom-screen-brand.admin-brand {
-    top: 0.4rem;
   }
 }
 
@@ -266,7 +240,6 @@
   }
 }
 
-/* Completion and exit screens retain their cards and leave room for branding. */
 .classroom-game-summary {
   position: fixed;
   padding-top: max(calc(env(safe-area-inset-top) + 5rem), 6rem);
@@ -278,7 +251,6 @@
   flex-shrink: 0;
 }
 
-/* Keep transition overlays above the page and clear of the fixed wordmark. */
 .classroom-loading-screen {
   padding-top: max(calc(env(safe-area-inset-top) + 5rem), 6rem);
   padding-bottom: max(env(safe-area-inset-bottom), 1.5rem);
@@ -286,7 +258,7 @@
 }
 
 .classroom-loading-screen.fixed { position: fixed; }
-.classroom-loading-screen > div:not(.admin-brand) { flex-shrink: 0; }
+.classroom-loading-screen > div { flex-shrink: 0; }
 
 .classroom-theme-page {
   padding-top: max(calc(env(safe-area-inset-top) + 6rem), 7rem);

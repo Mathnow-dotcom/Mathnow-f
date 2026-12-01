@@ -1,5 +1,4 @@
 import WordProblemQuestion from './WordProblemQuestion.jsx';
-import AdminBrand from './admin/AdminBrand.jsx';
 import '../styles/ClassroomTransitions.css';
 import '../styles/ActiveRun.css';
 import '../styles/LearningKeypad.css';
@@ -162,7 +161,6 @@ const QuizScreen = () => {
         paddingBottom: 'max(env(safe-area-inset-bottom), 1rem)'
       }}
     >
-      <AdminBrand className="classroom-screen-brand" />
       <div className="keypad-page__content w-full min-h-screen flex flex-col items-center justify-center relative">
         
         <div

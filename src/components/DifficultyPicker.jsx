@@ -4,7 +4,6 @@ import { useNavigate } from 'react-router-dom';
 import { getOperationLabel } from '../config/modulesConfig.js';
 import { useMathGamePick } from '../store/mathGameBridgeStore.js';
 import FloatingBackButton from './ui/FloatingBackButton.jsx';
-import AdminBrand from './admin/AdminBrand.jsx';
 import '../styles/ClassroomTransitions.css';
 // import DailyStreakCounter from './ui/DailyStreakCounter.jsx';
 
@@ -178,7 +177,6 @@ const DifficultyPicker = () => {
 
   return (
     <div className="classroom-selection-page min-h-screen w-full px-4 pt-24 sm:pt-28 pb-6 flex items-center justify-center">
-      <AdminBrand className="classroom-screen-brand" />
       {/* Fixed back button (doesn't affect centering) */}
       <div className="classroom-selection-back">
         <FloatingBackButton onClick={() => navigate('/levels')} ariaLabel="Back" />
