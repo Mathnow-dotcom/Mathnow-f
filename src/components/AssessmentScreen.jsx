@@ -105,7 +105,7 @@ export default function AssessmentScreen({ flow = 'learning', type, part = null 
 
   // Navigation leaves the attempt ended rather than resumable.
   useEffect(() => {
-    if (!['/test-a', '/test-b', '/test-c', '/test-d', '/legacy-test-a', '/legacy-test-a-part-1', '/legacy-test-a-part-2', '/legacy-test-b', '/legacy-test-c-part-1', '/legacy-test-c-part-2', '/legacy-test-d'].includes(pathname) && running) {
+    if (!['/test-a', '/test-b', '/test-c', '/test-d', '/legacy-test-a', '/legacy-test-a-part-1', '/legacy-test-a-part-2', '/legacy-test-b', '/legacy-test-c-part-1', '/legacy-test-c-part-2', '/legacy-test-c-part-3', '/legacy-test-d'].includes(pathname) && running) {
       setRunning(false);
       if (current.current?.completed) apply(null);
     }
