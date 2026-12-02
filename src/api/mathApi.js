@@ -9,6 +9,11 @@ export const programReports = (pin, student = '') => callApi('/admin/assessments
 
 // Assessment requests use the same PIN authentication as the existing learning APIs.
 export const assessmentCurrent = (pin, type = 'A', flow = 'learning', part = null) => callApi(`/assessments/current?type=${encodeURIComponent(type)}&flow=${encodeURIComponent(flow)}${part ? `&part=${part}` : ''}`, 'GET', null, pin);
+export const standaloneTestAvailability = (pin, type, part, signal) => {
+  const params = new URLSearchParams({ type });
+  if (part != null) params.set('part', part);
+  return callApi(`/assessments/availability?${params}`, 'GET', null, pin, { signal, cache: 'no-store' });
+};
 export const assessmentStart = (pin, beginKey, session, type = 'A', flow = 'learning', part = null) =>
   callApi('/assessments/start', 'POST', { beginKey, session, type, flow, part }, pin);
 export const assessmentUpdate = async (pin, id, body) => {
