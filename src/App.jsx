@@ -266,7 +266,7 @@ const App = () => {
       <Routes>
         <Route path="/mode" element={<AssessmentSelection />} />
         <Route path="/test-selection" element={<AssessmentSelection tests />} />
-        {['A', 'B', 'D'].map(type => <Route key={type} path={`/legacy-test-${type.toLowerCase()}`}
+        {['A', 'B', 'D', 'E'].map(type => <Route key={type} path={`/legacy-test-${type.toLowerCase()}`}
           element={<AssessmentScreen key={`legacy-${type}`} type={type} flow="legacy" />} />)}
         {[1, 2].map(part => <Route key={part} path={`/legacy-test-a-part-${part}`}
           element={<AssessmentScreen key={`legacy-add-${part}`} type="A" flow="legacy" part={part} />} />)}

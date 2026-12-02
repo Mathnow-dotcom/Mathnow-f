@@ -15,6 +15,7 @@ const standaloneTests = [
   ['C', 3, 'Multiplication — Part 3'],
   ['C', 4, 'Multiplication — Part 4'],
   ['D', null, 'Division'],
+  ['E', null, 'Squares & Roots'],
 ];
 
 export default function AssessmentSelection({ tests = false }) {

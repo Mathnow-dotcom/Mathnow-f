@@ -5,7 +5,7 @@ import { assessmentReportDetail } from '../api/mathApi.js';
 import '../styles/Assessment.css';
 import '../styles/AssessmentReports.css';
 
-const names = { A: 'Addition', B: 'Subtraction', C: 'Multiplication', D: 'Division' };
+const names = { A: 'Addition', B: 'Subtraction', C: 'Multiplication', D: 'Division', E: 'Squares & Roots' };
 const date = value => value ? new Date(value).toLocaleString() : '—';
 const duration = value => Number.isFinite(value) ? `${(value / 1000).toFixed(2)} s` : '—';
 const percent = value => Number.isFinite(value) ? `${value.toFixed(1)}%` : '—';

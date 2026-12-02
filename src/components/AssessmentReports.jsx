@@ -184,7 +184,7 @@ export default function AssessmentReports() {
       }}>
         <label>Student PIN<input value={filters.student} onChange={e => setFilters({ ...filters, student: e.target.value })} /></label>
         <label>Test<select value={filters.type} onChange={e => setFilters({ ...filters, type: e.target.value })}>
-          <option value="">All tests</option><option value="A">Test A — Addition</option><option value="B">Test B — Subtraction</option><option value="C">Test C — Multiplication</option><option value="D">Test D — Division</option></select></label>
+          <option value="">All tests</option><option value="A">Test A — Addition</option><option value="B">Test B — Subtraction</option><option value="C">Test C — Multiplication</option><option value="D">Test D — Division</option><option value="E">Test E — Squares &amp; Roots</option></select></label>
         <label>From (started)<input type="date" value={filters.from} onChange={e => setFilters({ ...filters, from: e.target.value })} /></label>
         <label>To (started)<input type="date" value={filters.to} onChange={e => setFilters({ ...filters, to: e.target.value })} /></label>
         <button className="assessment-filter-apply" disabled={busy}>Apply filters</button>
@@ -200,11 +200,11 @@ export default function AssessmentReports() {
           <th title="Percentage of all test items answered correctly in less than 3 seconds">Correct<br />(3 s)</th>
           <th title="Percentage of all test items answered correctly in less than 4 seconds">Correct<br />(4 s)</th>
         </tr></thead><tbody>{rows.map((row, rowIndex) => <tr key={row.id} className="assessment-clickable-row" tabIndex={0}
-          aria-label={`View test ${row.type} details for ${row.student}`}
+          aria-label={`View ${row.type === 'E' ? 'Squares & Roots' : `test ${row.type}`} details for ${row.student}`}
           onClick={() => navigate(`/admin/tests/${encodeURIComponent(row.id)}`, { state: { returnTo: `/admin/tests${searchParams.size ? `?${searchParams}` : ''}` } })}
           onKeyDown={event => { if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); event.currentTarget.click(); } }}>
           <td className="assessment-row-number">{page * 25 + rowIndex + 1}</td>
-          <td><span className="assessment-student-cell"><span className="assessment-student-avatar">{String(row.student || '?').charAt(0).toUpperCase()}</span><span>{row.student}<small>#{row.pin}</small></span></span></td><td>{row.type}{row.part ? ` — Part ${row.part}` : ''}</td>
+          <td><span className="assessment-student-cell"><span className="assessment-student-avatar">{String(row.student || '?').charAt(0).toUpperCase()}</span><span>{row.student}<small>#{row.pin}</small></span></span></td><td>{row.type === 'E' ? 'Squares & Roots' : row.type}{row.part ? ` — Part ${row.part}` : ''}</td>
           <td>{row.partBatch ?? row.batch ?? 'HIGH STAKES TEST'}</td><td><span className={`assessment-result-badge ${row.passed == null ? 'is-neutral' : row.passed ? 'is-pass' : 'is-fail'}`}>{row.passed == null ? '—' : row.passed ? 'Pass' : 'Fail'}</span></td>
           <td>{row.status === 'Ended unfinished' ? 'Incomplete' : row.status || 'Completed'}</td><td>{row.answered ?? row.answers.length} / {row.count}</td>
           <td>{row.startedAt ? new Date(row.startedAt).toLocaleString() : '—'}</td>

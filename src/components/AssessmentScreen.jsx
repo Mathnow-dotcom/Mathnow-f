@@ -104,7 +104,7 @@ export default function AssessmentScreen({ flow = 'learning', type, part = null 
 
   // Navigation leaves the attempt ended rather than resumable.
   useEffect(() => {
-    if (!['/test-a', '/test-b', '/test-c', '/test-d', '/legacy-test-a', '/legacy-test-a-part-1', '/legacy-test-a-part-2', '/legacy-test-b', '/legacy-test-c-part-1', '/legacy-test-c-part-2', '/legacy-test-c-part-3', '/legacy-test-c-part-4', '/legacy-test-d'].includes(pathname) && running) {
+    if (!['/test-a', '/test-b', '/test-c', '/test-d', '/legacy-test-a', '/legacy-test-a-part-1', '/legacy-test-a-part-2', '/legacy-test-b', '/legacy-test-c-part-1', '/legacy-test-c-part-2', '/legacy-test-c-part-3', '/legacy-test-c-part-4', '/legacy-test-d', '/legacy-test-e'].includes(pathname) && running) {
       setRunning(false);
       if (current.current?.completed) apply(null);
     }
@@ -197,7 +197,7 @@ export default function AssessmentScreen({ flow = 'learning', type, part = null 
         {complete ? <>
           <h1 role="status">Test complete</h1><p>{legacy ? 'Returning to tests…' : 'Returning to your subjects…'}</p>
         </> : !showQuestion ? <>
-          <h1>{{ A: 'Addition', B: 'Subtraction', C: 'Multiplication', D: 'Division' }[testType]}{displayPart ? ` — Part ${displayPart}` : ''}</h1>
+          <h1>{{ A: 'Addition', B: 'Subtraction', C: 'Multiplication', D: 'Division', E: 'Squares & Roots' }[testType]}{displayPart ? ` — Part ${displayPart}` : ''}</h1>
           <p><strong>This is a timed test.</strong><br />Enter {READINESS_CODE} on the next screen to start the test.</p>
           <div className="assessment-card-actions">
             <button type="button" disabled={busy || !loaded} onClick={() => {
