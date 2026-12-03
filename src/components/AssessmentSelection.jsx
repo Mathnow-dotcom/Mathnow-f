@@ -14,7 +14,8 @@ const standaloneTests = [
   ['C', 2, 'Multiplication — Part 2'],
   ['C', 3, 'Multiplication — Part 3'],
   ['C', 4, 'Multiplication — Part 4'],
-  ['D', null, 'Division'],
+  ['D', 1, 'Division — Part 1'],
+  ['D', 2, 'Division — Part 2'],
   ['E', null, 'Squares & Roots'],
 ];
 
