@@ -166,6 +166,11 @@ export const userGetDailyStats = async (pin) => {
   return callApi('/user/daily', 'GET', null, pin);
 };
 
+export const userPresenceHeartbeat = (pin, idleMs, signal) =>
+  callApi('/user/presence/heartbeat', 'POST', { idleMs }, pin, { signal });
+
+export const userUsageStart = (pin) => callApi('/user/usage/start', 'POST', {}, pin);
+
 export const userUsageHeartbeat = async (sessionId, pin, resetElapsed = false) => {
   return callApi('/user/usage/heartbeat', 'POST', { sessionId, resetElapsed }, pin);
 };
@@ -175,19 +180,7 @@ export const userUsageStop = async (sessionId, pin, inactiveDurationMs = null) =
   if (Number.isFinite(inactiveDurationMs) && inactiveDurationMs > 0) {
     body.inactiveDurationMs = inactiveDurationMs;
   }
-  return callApi('/user/usage/stop', 'POST', body, pin);
-};
-
-// A page may disappear before React can await logout. keepalive lets that final
-// checkpoint survive navigation/refresh without making background polling activity.
-export const userUsageStopOnPageHide = (sessionId, pin) => {
-  if (!sessionId || !pin) return;
-  void fetch(`${API_BASE_URL}/user/usage/stop`, {
-    method: 'POST',
-    keepalive: true,
-    headers: { 'Content-Type': 'application/json', 'x-pin': pin },
-    body: JSON.stringify({ sessionId }),
-  });
+  return callApi('/user/usage/stop', 'POST', body, pin, { keepalive: true });
 };
 
 export const userGetProgress = async (pin) => {

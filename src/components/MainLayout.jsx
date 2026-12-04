@@ -14,12 +14,14 @@ const MainLayout = ({ hideStats }) => {
     showSettings,
     setShowSettings,
     totalTimeToday,
+    showLearningTime,
     handleQuit,
     handleResetProgress,
   } = useMathGamePick((ctx) => ({
     showSettings: Boolean(ctx.showSettings),
     setShowSettings: ctx.setShowSettings || (() => {}),
     totalTimeToday: Number.isFinite(ctx.totalTimeToday) ? ctx.totalTimeToday : 0,
+    showLearningTime: ctx.showLearningTime,
     handleQuit: ctx.handleQuit || (() => {}),
     handleResetProgress: ctx.handleResetProgress || (() => {}),
   }));
@@ -86,13 +88,13 @@ const MainLayout = ({ hideStats }) => {
                 maxWidth: '280px',
               }}
             />
-            <SessionTimer
+            {showLearningTime && <SessionTimer
               accumulatedTime={totalTimeToday}
               style={{
                 width: '100%',
                 maxWidth: '280px',
               }}
-            />
+            />}
           </div>
         )}
       </div>

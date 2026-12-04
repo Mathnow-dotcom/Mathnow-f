@@ -20,8 +20,8 @@ import {
   userResetProgress,
   userUpdateTheme,
   userUsageHeartbeat,
+  userUsageStart,
   userUsageStop,
-  userUsageStopOnPageHide,
 } from '../api/mathApi.js';
 import {
   DEFAULT_OPERATION,
@@ -114,9 +114,18 @@ const GAME_MODE_STORAGE_KEYS = [
 const shouldStartWithEmptyIdentity = () =>
   typeof window !== 'undefined' && window.location.pathname === '/name';
 
+const LEARNING_ROUTES = new Set([
+  '/operations', '/levels', '/belts', '/black', '/learning', '/quiz',
+  '/word-problems', '/word-problems-complete',
+  '/pretest', '/pretest-intro', '/pretest-result', '/way-to-go', '/results', '/video',
+  '/test-a', '/test-b', '/test-c', '/test-d',
+  '/game-mode',
+]);
+
 const useMathGame = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const pathname = location.pathname.toLowerCase().replace(/\/+$/, '');
 
   // ---------- global nav/state ----------
   const [selectedTable, setSelectedTable] = useState(null); // level (1..6)
@@ -262,7 +271,13 @@ const useMathGame = () => {
     return localStorage.getItem('math-child-pin') || '';
   });
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const showLearningTime = isLoggedIn && (
+    LEARNING_ROUTES.has(pathname) ||
+    pathname.startsWith('/game-mode-') ||
+    (pathname === '/theme' && Boolean(location.state?.programEntry))
+  );
   const usageSessionRef = useRef(null);
+  const usageLifecycleRef = useRef(Promise.resolve());
   const usageBaseMsRef = useRef(0);
   const usageSyncedAtRef = useRef(0);
   const usageDateRef = useRef(null);
@@ -276,20 +291,16 @@ const useMathGame = () => {
     setTotalTimeToday(Math.floor(usageBaseMsRef.current / 1000));
   }, []);
 
-  const stopAppUsage = useCallback(async (inactiveDurationMs = null) => {
+  const stopAppUsage = useCallback((inactiveDurationMs = null) => {
     const sessionId = usageSessionRef.current;
     if (!sessionId || !childPin) return;
-    try {
-      const usage = await userUsageStop(sessionId, childPin, inactiveDurationMs);
-      applyAppUsage(usage);
-    } catch (error) {
-      // Logout remains available when the network is unavailable; the next
-      // successful checkpoint can only settle the server's last known interval.
-      console.warn('Failed to persist app usage on logout:', error?.message || error);
-    } finally {
-      usageSessionRef.current = null;
-    }
-  }, [applyAppUsage, childPin]);
+    usageSessionRef.current = null;
+    usageLifecycleRef.current = usageLifecycleRef.current.then(() =>
+      userUsageStop(sessionId, childPin, inactiveDurationMs)
+    ).catch((error) => {
+      console.warn('Failed to stop learning time:', error?.message || error);
+    });
+  }, [childPin]);
   const {
     selectedOperation,
     setSelectedOperation,
@@ -784,12 +795,13 @@ const showAnswerSymbolFor300ms = useCallback((payload) => {
     }
   }, [clearStoredGameModeContext]);
 
-  // Application usage is global to this hook (and therefore survives every route
-  // change). Quiz/game timers continue to use their own state below.
+  // Keep one usage session across Learning routes. Test attempts and quizzes use
+  // their own timing independently.
   useEffect(() => {
-    if (!isLoggedIn || !usageSessionRef.current || !childPin) return undefined;
+    if (!showLearningTime || !childPin) return undefined;
 
     let cancelled = false;
+    let pageHidden = false;
     let syncing = false;
     let resetPending = false;
     const pacificDate = () => {
@@ -800,15 +812,32 @@ const showAnswerSymbolFor300ms = useCallback((payload) => {
       return `${value.year}-${value.month}-${value.day}`;
     };
     const sync = async (resetElapsed = false) => {
+      if (cancelled || pageHidden) return;
       if (syncing) {
         resetPending ||= resetElapsed;
         return;
       }
-      if (!usageSessionRef.current) return;
       syncing = true;
       try {
-        const usage = await userUsageHeartbeat(usageSessionRef.current, childPin, resetElapsed);
-        if (!cancelled) applyAppUsage(usage);
+        const sessionId = usageSessionRef.current;
+        if (sessionId) {
+          const usage = await userUsageHeartbeat(sessionId, childPin, resetElapsed);
+          if (!cancelled && usageSessionRef.current === sessionId) applyAppUsage(usage);
+        } else {
+          const start = usageLifecycleRef.current.then(async () => {
+            if (cancelled || pageHidden) return;
+            const usage = await userUsageStart(childPin);
+            if (!usage.sessionId) return;
+            if (cancelled || pageHidden) {
+              await userUsageStop(usage.sessionId, childPin);
+              return;
+            }
+            usageSessionRef.current = usage.sessionId;
+            applyAppUsage(usage);
+          });
+          usageLifecycleRef.current = start.catch(() => {});
+          await start;
+        }
       } catch (error) {
         // A later heartbeat retries; never let usage telemetry interrupt play.
         console.warn('Failed to sync app usage:', error?.message || error);
@@ -821,7 +850,7 @@ const showAnswerSymbolFor300ms = useCallback((payload) => {
       }
     };
     const tick = () => {
-      if (document.visibilityState !== 'visible') return;
+      if (!usageSessionRef.current || document.visibilityState !== 'visible') return;
       if (usageDateRef.current && usageDateRef.current !== pacificDate()) {
         usageBaseMsRef.current = 0;
         usageSyncedAtRef.current = Date.now();
@@ -837,6 +866,10 @@ const showAnswerSymbolFor300ms = useCallback((payload) => {
       setTotalTimeToday(Math.floor(usageBaseMsRef.current / 1000));
     };
     const onVisibilityChange = () => {
+      if (!usageSessionRef.current) {
+        if (document.visibilityState === 'visible') void sync();
+        return;
+      }
       if (document.visibilityState === 'hidden') {
         // Checkpoint the session before the browser throttles this tab. A short
         // switch away can be retained if the user returns and continues.
@@ -858,23 +891,34 @@ const showAnswerSymbolFor300ms = useCallback((payload) => {
         void sync();
       }
     };
-    const onPageHide = () => userUsageStopOnPageHide(usageSessionRef.current, childPin);
+    const onPageHide = () => {
+      pageHidden = true;
+      stopAppUsage();
+    };
+    const onPageShow = () => {
+      if (!pageHidden) return;
+      pageHidden = false;
+      void sync();
+    };
 
     const displayTimer = window.setInterval(tick, 1000);
     const checkpointTimer = window.setInterval(() => {
       if (document.visibilityState === 'visible') void sync();
     }, 15000);
     window.addEventListener('pagehide', onPageHide);
+    window.addEventListener('pageshow', onPageShow);
     document.addEventListener('visibilitychange', onVisibilityChange);
-    tick();
+    void sync();
     return () => {
       cancelled = true;
       window.clearInterval(displayTimer);
       window.clearInterval(checkpointTimer);
       window.removeEventListener('pagehide', onPageHide);
+      window.removeEventListener('pageshow', onPageShow);
       document.removeEventListener('visibilitychange', onVisibilityChange);
+      stopAppUsage();
     };
-  }, [applyAppUsage, childPin, isLoggedIn]);
+  }, [applyAppUsage, childPin, showLearningTime, stopAppUsage]);
 
   // Calculate Streak Position whenever quizProgress changes
   useEffect(() => {
@@ -1053,7 +1097,6 @@ const showAnswerSymbolFor300ms = useCallback((payload) => {
           oldPin === pinValue || storedGameModePin === pinValue;
         localStorage.setItem('math-child-pin', pinValue);
         setChildPin(pinValue);
-        usageSessionRef.current = loginResponse?.user?.appUsage?.sessionId || null;
         applyAppUsage(loginResponse?.user?.appUsage);
         setIsLoggedIn(true);
         loginResponse.preserveGameModeContext = shouldPreserveGameModeContext;
@@ -1098,7 +1141,6 @@ const showAnswerSymbolFor300ms = useCallback((payload) => {
       } catch (e) {
         setIsLoginLoading(false);
         localStorage.removeItem('math-child-pin');
-        usageSessionRef.current = null;
         setChildPin('');
         setIsLoggedIn(false);
         setChildName('');
@@ -3402,7 +3444,7 @@ const showAnswerSymbolFor300ms = useCallback((payload) => {
   const handleConfirmQuit = useCallback((logoutReason = null) => {
     setShowQuitModal(false);
     const inactiveDurationMs =
-      logoutReason?.reason === 'inactivity' ? logoutReason.inactiveDurationMs : null;
+      showLearningTime && logoutReason?.reason === 'inactivity' ? logoutReason.inactiveDurationMs : null;
     void stopAppUsage(inactiveDurationMs);
     setIsLoggedIn(false);
     hardResetQuizState({ preserveGameModeContext: true });
@@ -3412,7 +3454,7 @@ const showAnswerSymbolFor300ms = useCallback((payload) => {
     setTimeout(() => {
       isQuittingRef.current = false;
     }, 3000);
-  }, [navigate, hardResetQuizState, stopAppUsage]);
+  }, [navigate, hardResetQuizState, showLearningTime, stopAppUsage]);
 
   const handleCancelQuit = useCallback(() => setShowQuitModal(false), []);
 
@@ -3716,6 +3758,7 @@ const showAnswerSymbolFor300ms = useCallback((payload) => {
     ...buildGameModeSlice(sliceDeps),
     ...buildPretestSlice(sliceDeps),
     ...buildUiSlice(sliceDeps),
+    showLearningTime,
   };
 };
 
