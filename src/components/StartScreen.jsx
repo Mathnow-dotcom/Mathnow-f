@@ -5,7 +5,7 @@ import '../styles/StartScreen.css';
 const NOOP_NAVIGATE = () => {};
 
 
-const APP_VERSION = '13.0';
+const APP_VERSION = '13.1';
 const APP_RELEASE_DATE_BY_VERSION = {
     '6.2': '2026-04-02',
     '6.3': '2026-04-03',
@@ -74,7 +74,8 @@ const APP_RELEASE_DATE_BY_VERSION = {
     '12.7': '2026-11-30',
     '12.8': '2026-12-01',
     '12.9': '2026-12-02',
-    '13.0': '2026-12-03'
+    '13.0': '2026-12-03',
+    '13.1': '2026-12-04'
 };
 
 const StartScreen = () => {
