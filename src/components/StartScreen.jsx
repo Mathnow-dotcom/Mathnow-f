@@ -123,11 +123,6 @@ const StartScreen = () => {
             </div>
 
             <div className="start-screen__controls" style={{ userSelect: 'none' }}>
-                <div className="start-screen__release">
-                    <p className="start-screen__version">Version {APP_VERSION}</p>
-                    <p className="start-screen__date">{releaseDateDisplay}</p>
-                </div>
-
                 <button
                     onClick={handleStartClick}
                     className="start-screen__start-button"
@@ -136,6 +131,11 @@ const StartScreen = () => {
                     <span className="start-screen__play-icon" aria-hidden="true">&#9654;</span>
                     <span>Start</span>
                 </button>
+            </div>
+
+            <div className="start-screen__release">
+                <p className="start-screen__version">Version {APP_VERSION}</p>
+                <p className="start-screen__date">{releaseDateDisplay}</p>
             </div>
         </div>
     );
