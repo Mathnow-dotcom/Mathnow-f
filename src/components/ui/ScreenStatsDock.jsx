@@ -5,9 +5,10 @@ import CurrentLevelCounter from './CurrentLevelCounter.jsx';
 import { useMathGamePick } from '../../store/mathGameBridgeStore.js';
 
 const ScreenStatsDock = () => {
-  const { totalTimeToday } =
+  const { totalTimeToday, showLearningTime } =
     useMathGamePick((ctx) => ({
       totalTimeToday: Number.isFinite(ctx.totalTimeToday) ? ctx.totalTimeToday : 0,
+      showLearningTime: ctx.showLearningTime,
     }));
 
   return (
@@ -24,13 +25,13 @@ const ScreenStatsDock = () => {
           maxWidth: '280px',
         }}
       />
-      <SessionTimer
+      {showLearningTime && <SessionTimer
         accumulatedTime={totalTimeToday}
         style={{
           width: '100%',
           maxWidth: '280px',
         }}
-      />
+      />}
     </div>
   );
 };

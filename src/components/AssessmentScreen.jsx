@@ -227,7 +227,7 @@ export default function AssessmentScreen({ flow = 'learning', type, part = null 
         </>}
         {error && <div role="alert" className="assessment-error">{error}</div>}
       </section>
-      <aside className="assessment-timer"><SessionTimer accumulatedTime={ctx.totalTimeToday} /></aside>
+      {ctx.showLearningTime && <aside className="assessment-timer"><SessionTimer accumulatedTime={ctx.totalTimeToday} /></aside>}
     </main>
   );
 }

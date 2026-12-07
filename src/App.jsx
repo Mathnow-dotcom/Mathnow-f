@@ -468,7 +468,7 @@ const App = () => {
           onSecondary={() => ctx.clearUiMessage()}
         />
       )}
-      <InactivityLogout active={ctx.isLoggedIn} onLogout={ctx.handleConfirmQuit} />
+      <InactivityLogout active={ctx.isLoggedIn} pin={ctx.childPin} onLogout={ctx.handleConfirmQuit} />
     </MathGameContext.Provider>
   );
 };

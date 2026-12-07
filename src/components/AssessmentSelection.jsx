@@ -2,7 +2,6 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { MathGameContext } from '../App.jsx';
 import { standaloneTestAvailability } from '../api/mathApi.js';
-import SessionTimer from './ui/SessionTimer.jsx';
 import '../styles/Assessment.css';
 import '../styles/ClassroomTransitions.css';
 
@@ -73,6 +72,5 @@ export default function AssessmentSelection({ tests = false }) {
         navigate('/mode');
       }}>Back</button>}
     </section>
-    <aside className="assessment-timer"><SessionTimer accumulatedTime={ctx.totalTimeToday} /></aside>
   </main>;
 }
